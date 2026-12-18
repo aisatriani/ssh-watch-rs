@@ -1,0 +1,7 @@
+[telegram]
+bot_token = "YOUR_BOT_TOKEN"
+chat_id = "YOUR_CHAT_ID"
+
+[ssh]
+journal_unit = "ssh"
+summary_interval_minutes = 60
