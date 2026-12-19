@@ -6,3 +6,4 @@ pub mod parser;
 pub mod scheduler;
 pub mod stats;
 pub mod telegram;
+pub mod app;
