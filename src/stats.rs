@@ -8,14 +8,18 @@ pub struct LoginStats {
 
 impl LoginStats {
     pub fn record(&mut self, event: &SshEvent) {
-        todo!()
+        match event.status {
+            LoginStatus::Success => self.successful += 1,
+            LoginStatus::Failed => self.failed += 1
+        }
     }
 
     pub fn reset(&mut self) {
-        todo!()
+        self.successful = 0;
+        self.failed = 0;
     }
 
     pub fn total(&self) -> u64 {
-        todo!()
+        self.successful + self.failed
     }
 }

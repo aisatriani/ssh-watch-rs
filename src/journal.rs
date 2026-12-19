@@ -12,7 +12,12 @@ pub struct JournalEntry {
 pub fn parse_journal_entry(
     line: &str,
 ) -> Result<JournalEntry, JournalError> {
-    todo!()
+    let de  = serde_json::from_str(&line);
+    match de {
+        x if x.is_ok() => Ok(x.unwrap()),
+        x if x.is_err() => Err(JournalError::InvalidJson),
+        _ => Err(JournalError::InvalidJson)
+    }
 }
 
 pub async fn read_journal() -> Result<(), JournalError> {

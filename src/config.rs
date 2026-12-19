@@ -18,7 +18,7 @@ pub struct SshConfig {
     pub summary_interval_minutes: u64,
 }
 
-pub fn load_config(path: &str) -> Result<Config, ConfigError> {
+pub fn load_config(_path: &str) -> Result<Config, ConfigError> {
     todo!()
 }
 
@@ -26,4 +26,5 @@ pub fn load_config(path: &str) -> Result<Config, ConfigError> {
 pub enum ConfigError {
     FileNotFound,
     InvalidFormat,
+    ValidationError(String),
 }

@@ -1,7 +1,7 @@
-use chrono::{DateTime, TimeZone, Utc};
-use std::net::{IpAddr, Ipv4Addr};
+use chrono::{DateTime, Utc};
+use std::{net::{IpAddr, Ipv4Addr}};
 
-use crate::parser::ParseError;
+// use crate::parser::ParseError;
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum LoginStatus {
@@ -39,11 +39,15 @@ impl SshEvent {
         }
     }
 
-    pub fn setData(&mut self, message_log: &Vec<&str>, username: String, ip: String,  method: AuthMethod, login_status: LoginStatus)  {
+    pub fn set_data(&mut self, _message_log: &Vec<&str>, username: String, ip: String,  method: AuthMethod, login_status: LoginStatus)  {
         self.method = method;
         self.username = username;
         self.source_ip = ip.parse::<IpAddr>().unwrap();
         self.status = login_status;
+    }
+
+    pub fn to_format_notifier(&self) -> String {
+        format!("user : {} from ip : {} with method : {:?} {:?}",self.username, self.source_ip,self.method, self.status)
     }
 
 
