@@ -27,6 +27,7 @@ bot_token = "123456:TEST_TOKEN"
 chat_id = "123456789"
 
 [ssh]
+host = "demo-host"
 journal_unit = "ssh"
 summary_interval_minutes = 60
 "#
@@ -93,6 +94,7 @@ bot_token = ""
 chat_id = "123456789"
 
 [ssh]
+host = "demo-host"
 journal_unit = "ssh"
 summary_interval_minutes = 60
 "#;
@@ -130,6 +132,7 @@ bot_token = "123456:TEST_TOKEN"
 chat_id = "123456789"
 
 [ssh]
+host = "demo-host"
 journal_unit = "ssh"
 summary_interval_minutes = 0
 "#;
@@ -155,6 +158,7 @@ bot_token = "123456:TEST_TOKEN"
 chat_id = ""
 
 [ssh]
+host = "demo-host"
 journal_unit = "ssh"
 summary_interval_minutes = 60
 "#;
@@ -180,6 +184,7 @@ bot_token = "123456:TEST_TOKEN"
 chat_id = "123456789"
 
 [ssh]
+host = "demo-host"
 journal_unit = ""
 summary_interval_minutes = 60
 "#;
@@ -204,6 +209,7 @@ fn c09_missing_required_field_should_return_error() {
 bot_token = "123456:TEST_TOKEN"
 
 [ssh]
+host = "demo-host"
 journal_unit = "ssh"
 summary_interval_minutes = 60
 "#;
@@ -229,6 +235,7 @@ bot_token = "123456:TEST_TOKEN"
 chat_id = "123456789"
 
 [ssh]
+host = "demo-host"
 journal_unit = "sshd"
 summary_interval_minutes = 30
 "#;

@@ -12,6 +12,7 @@ fn create_event(status: LoginStatus) -> SshEvent {
         source_ip: "192.168.1.10".parse::<IpAddr>().unwrap(),
         method: AuthMethod::Password,
         status,
+        host: "".to_string()
     }
 }
 

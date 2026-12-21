@@ -22,6 +22,7 @@ fn create_event(status: LoginStatus) -> SshEvent {
         source_ip: "192.168.1.10".parse::<IpAddr>().unwrap(),
         method: AuthMethod::Password,
         status,
+        host: "".to_string()
     }
 }
 
@@ -35,7 +36,7 @@ fn t01_format_successful_login_notification() {
     assert!(message.contains("root"));
     assert!(message.contains("192.168.1.10"));
     assert!(message.contains("Password"));
-    assert!(message.contains("Success"));
+    assert!(message.contains("SUCCESS"));
 }
 
 // T02
@@ -47,7 +48,7 @@ fn t02_format_failed_login_notification() {
 
     assert!(message.contains("root"));
     assert!(message.contains("192.168.1.10"));
-    assert!(message.contains("Failed"));
+    assert!(message.contains("FAILED"));
 }
 
 // T03
@@ -74,7 +75,8 @@ async fn t04_telegram_api_should_accept_valid_message() {
         .and(path("/botTEST_TOKEN/sendMessage"))
         .and(body_json(serde_json::json!({
             "chat_id": "123456789",
-            "text": "SSH login notification"
+            "text": "SSH login notification",
+            "parse_mode" : "HTML",
         })))
         .respond_with(ResponseTemplate::new(200).set_body_json(
             serde_json::json!({
