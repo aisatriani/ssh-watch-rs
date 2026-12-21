@@ -17,6 +17,7 @@ pub struct TelegramConfig {
 
 #[derive(Debug, Deserialize)]
 pub struct SshConfig {
+    pub host: String,
     pub journal_unit: String,
     pub summary_interval_minutes: u64,
 }
@@ -37,8 +38,8 @@ pub fn load_config(path: &str) -> Result<Config, ConfigError> {
         return Err(ConfigError::ValidationError(String::from("Validation error: telegram config value can`t be empty")));
     }
 
-    if config.ssh.summary_interval_minutes < 1 {
-        return Err(ConfigError::ValidationError(String::from("Validation error: telegram config value can`t be empty")));
+    if config.ssh.summary_interval_minutes < 1 || config.ssh.host.is_empty() {
+        return Err(ConfigError::ValidationError(String::from("Validation error: ssh config value can`t be empty")));
     }
 
     Ok(config)

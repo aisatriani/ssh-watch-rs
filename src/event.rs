@@ -23,6 +23,7 @@ pub struct SshEvent {
     pub source_ip: IpAddr,
     pub method: AuthMethod,
     pub status: LoginStatus,
+    pub host: String
 }
 
 
@@ -35,19 +36,57 @@ impl SshEvent {
             username: String::from(""),
             source_ip: IpAddr::V4(Ipv4Addr::new(1, 2, 3, 4)),
             method: AuthMethod::Unknown,
-            status: LoginStatus::Success
+            status: LoginStatus::Success,
+            host: String::from("")
         }
     }
 
-    pub fn set_data(&mut self, _message_log: &Vec<&str>, username: String, ip: String,  method: AuthMethod, login_status: LoginStatus)  {
+    pub fn set_data(&mut self, _message_log: &Vec<&str>, username: String, ip: String,  method: AuthMethod, login_status: LoginStatus, host: String)  {
         self.method = method;
         self.username = username;
         self.source_ip = ip.parse::<IpAddr>().unwrap();
         self.status = login_status;
+        self.host = host;
     }
 
     pub fn to_format_notifier(&self) -> String {
-        format!("user : {} from ip : {} with method : {:?} {:?}",self.username, self.source_ip,self.method, self.status)
+        let (status, title, emoji) = match self.status {
+            LoginStatus::Success => (
+                "SUCCESS",
+                "SSH Login Berhasil",
+                "🟢",
+            ),
+            LoginStatus::Failed => (
+                "FAILED",
+                "SSH Login Gagal",
+                "🔴",
+            ),
+        };
+
+        let method = match self.method {
+            AuthMethod::Password => "Password",
+            AuthMethod::PublicKey => "Public Key",
+            AuthMethod::Unknown => "Unknown",
+        };
+
+        format!(
+            "{emoji} <b>SSH LOGIN {status}</b>\n\
+            \n\
+            <b>{title}</b>\n\
+            ━━━━━━━━━━━━━━━\n\
+            🏠 <b>Host:</b> <code>{}</code>\n\
+            👤 <b>Username:</b> <code>{}</code>\n\
+            🌐 <b>Source IP:</b> <code>{}</code>\n\
+            🔑 <b>Auth Method:</b> {}\n\
+            🕒 <b>Timestamp:</b> {}\n\
+            \n\
+            <i>SSH Watch • Server Security Monitor</i>",
+            self.host,
+            self.username,
+            self.source_ip,
+            method,
+            self.timestamp.format("%Y-%m-%d %H:%M:%S UTC"),
+        )
     }
 
 

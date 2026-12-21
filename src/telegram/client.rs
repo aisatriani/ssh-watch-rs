@@ -12,7 +12,7 @@ pub struct TelegramClient {
 
 impl TelegramClient {
     pub fn new(token: String, chat_id: String) -> Self {
-        Self { token, chat_id, base_url: String::from("https://api.telegram.org"), client: Client::new() }
+        Self { token: token, chat_id, base_url: String::from("https://api.telegram.org"), client: Client::new() }
     }
 
     pub fn with_base_url(
@@ -33,6 +33,7 @@ impl TelegramClient {
         let mut data = HashMap::new();
         data.insert("chat_id", self.chat_id.to_string());
         data.insert("text", message.to_string());
+        data.insert("parse_mode", "HTML".to_string());
         let _res = self.client.post(url)
             .json(&data)
             .send()
