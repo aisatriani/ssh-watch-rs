@@ -21,9 +21,9 @@ jobs:
       - name: Configure Debian Bullseye archive
         run: |
           cat > /etc/apt/sources.list <<'EOF'
-          deb https://archive.debian.org/debian bullseye main
-          deb https://archive.debian.org/debian bullseye-updates main
-          deb https://archive.debian.org/debian-security bullseye-security main
+          deb http://archive.debian.org/debian bullseye main
+          deb http://archive.debian.org/debian bullseye-updates main
+          deb http://archive.debian.org/debian-security bullseye-security main
           EOF
 
           echo 'Acquire::Check-Valid-Until "false";' \
