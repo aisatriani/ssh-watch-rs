@@ -11,10 +11,23 @@ permissions:
 
 jobs:
   build:
-    name: Build Linux x86_64
+    name: Build Linux x86_64 (Debian 11)
     runs-on: ubuntu-latest
 
+    container:
+      image: debian:bullseye
+
     steps:
+      - name: Install build dependencies
+        run: |
+          apt-get update
+          apt-get install -y \
+            build-essential \
+            curl \
+            ca-certificates \
+            git \
+            pkg-config
+  
       - name: Checkout source
         uses: actions/checkout@v4
 
