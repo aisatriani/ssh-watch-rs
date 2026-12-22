@@ -223,49 +223,6 @@ ssh-watch-rs-linux-x86_64.tar.gz.sha256
 
 Binary dibangun menggunakan Debian 11 sebagai baseline kompatibilitas GLIBC untuk Linux x86_64.
 
-## Project Structure
-
-```text
-ssh-watch-rs/
-├── .github/
-│   └── workflows/
-│       └── release.yml
-├── src/
-│   ├── main.rs
-│   ├── lib.rs
-│   ├── app.rs
-│   ├── config.rs
-│   ├── event.rs
-│   ├── journal.rs
-│   ├── parser.rs
-│   ├── stats.rs
-│   ├── notifier.rs
-│   ├── scheduler.rs
-│   └── telegram/
-│       ├── mod.rs
-│       └── client.rs
-├── tests/
-├── Cargo.toml
-├── Cargo.lock
-├── config.example.toml
-├── install.sh
-├── uninstall.sh
-└── README.md
-```
-
-## Technology Stack
-
-| Technology | Purpose |
-|---|---|
-| Rust | Main programming language |
-| Tokio | Asynchronous runtime |
-| systemd journal | SSH log source |
-| Serde / Serde JSON | JSON serialization and parsing |
-| Chrono | Date and time handling |
-| Reqwest | Telegram HTTP API client |
-| TOML | Application configuration |
-| Thiserror | Error handling |
-| WireMock | HTTP client testing |
 
 ## Contributing
 
@@ -275,8 +232,7 @@ If you find a bug or have an idea for improvement, feel free to open an issue or
 
 ## License
 
-This project is open-source. Add your preferred license here, for example MIT License, and include the corresponding `LICENSE` file in the repository.
-
+This project is licensed under the **MIT License** - free for personal and commercial use. See the [`LICENSE.md`](./LICENSE.md) file for details.
 ---
 
 **SSH Watch RS**  
