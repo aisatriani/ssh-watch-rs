@@ -233,6 +233,7 @@ If you find a bug or have an idea for improvement, feel free to open an issue or
 ## License
 
 This project is licensed under the **MIT License** - free for personal and commercial use. See the [`LICENSE.md`](./LICENSE.md) file for details.
+
 ---
 
 **SSH Watch RS**  
