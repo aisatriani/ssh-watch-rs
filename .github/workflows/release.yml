@@ -18,10 +18,25 @@ jobs:
       image: debian:bullseye
 
     steps:
+      - name: Configure Debian Bullseye archive
+        run: |
+          cat > /etc/apt/sources.list <<'EOF'
+          deb https://archive.debian.org/debian bullseye main
+          deb https://archive.debian.org/debian bullseye-updates main
+          deb https://archive.debian.org/debian-security bullseye-security main
+          EOF
+
+          echo 'Acquire::Check-Valid-Until "false";' \
+            > /etc/apt/apt.conf.d/99no-check-valid
+
       - name: Install build dependencies
         run: |
+          apt-get clean
+          rm -rf /var/lib/apt/lists/*
+
           apt-get update
-          apt-get install -y \
+
+          apt-get install -y --no-install-recommends \
             build-essential \
             curl \
             ca-certificates \
